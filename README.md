@@ -24,3 +24,29 @@ To use custom scripts at the command line, set up aliases in this profile file, 
 To upgrade PowerShell...
 > winget search Microsoft.PowerShell
 > winget install --id Microsoft.Powershell --source winget
+
+### Fix Tab completion in PowerShell 7
+
+This profile makes Tab accept the gray inline suggestion, so you can fill in
+the suggested command with Tab instead of Right Arrow. When there is no inline
+suggestion, Tab completes command names and paths Bash-style. It fills in the
+shared prefix and lets you press Tab again to see the matches.
+
+#### Restore the profile after cloning
+
+After cloning this repo, run the following in PowerShell 7 to open your
+all-hosts profile. Create the file if it does not exist.
+
+```powershell
+New-Item -ItemType Directory -Path (Split-Path -Parent $PROFILE.CurrentUserAllHosts) -Force | Out-Null
+notepad $PROFILE.CurrentUserAllHosts
+```
+
+Add this block to the file and replace the path if you cloned the repo elsewhere.
+Open a new PowerShell session to load it.
+
+```powershell
+if (Test-Path -LiteralPath 'C:\code\power-shell-demo\PowerShellProfile.ps1' -PathType Leaf) {
+    . 'C:\code\power-shell-demo\PowerShellProfile.ps1'
+}
+```
